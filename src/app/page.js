@@ -6,6 +6,7 @@ import siteConfig from "@/site.config";
 import { getAllProjects, getAllCategories } from "@/lib/projects";
 import ProjectGrid from "@/components/ProjectGrid";
 import SocialLinks from "@/components/SocialLinks";
+import Hero from "@/components/Hero";
 
 export default function Home() {
   const projects = getAllProjects();
@@ -13,19 +14,8 @@ export default function Home() {
 
   return (
     <>
-      {/* ---------- HERO ---------- */}
-      <section className="hero container">
-        <p className="eyebrow mono">
-          <span className="accent-dot" aria-hidden="true" /> {siteConfig.tagline}
-        </p>
-        <h1 className="hero-title load-in">{siteConfig.name}</h1>
-        <p className="hero-intro load-in" style={{ "--d": "80ms" }}>
-          {siteConfig.intro}
-        </p>
-        <div className="load-in" style={{ "--d": "160ms" }}>
-          <SocialLinks />
-        </div>
-      </section>
+      {/* ---------- HERO: full-screen photo + bouncing arrow ---------- */}
+      <Hero />
 
       {/* ---------- PROJECTS ---------- */}
       <section id="projects" className="section container">
@@ -44,6 +34,7 @@ export default function Home() {
         </header>
         <div className="about-grid">
           <div className="prose" data-reveal>
+            {siteConfig.intro && <p className="lead">{siteConfig.intro}</p>}
             {siteConfig.about.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
