@@ -15,9 +15,9 @@ const siteConfig = {
   url: "https://your-site.vercel.app",
 
   links: {
-    email: "you@mit.edu", // TODO
-    linkedin: "https://www.linkedin.com/in/your-handle", // TODO
-    github: "https://github.com/your-handle", // TODO
+    email: "linb19@mit.edu", // TODO
+    linkedin: "www.linkedin.com/in/benjaminylin", // TODO
+    github: "https://github.com/benjaminlin19", // TODO
     resume: "", // optional: e.g. "/resume.pdf" (put the PDF in /public)
   },
 
