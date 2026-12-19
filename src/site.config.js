@@ -8,8 +8,6 @@ const siteConfig = {
   name: "Benjamin Lin", // TODO: your name
   initials: "BL", // shown in the top-left logo
   tagline: "Electrical Engineering with Computing @ MIT", // TODO: one-line tagline
-  heroImage: "/images/hero.jpg",
-  heroImagePosition: "center 40%",
   intro:
     "MIT EECS student interested in PCB Design, Embedded Firmware, Power Electronics, FPGA, AI, and Machine Learning", // TODO: 1–2 sentences
 
