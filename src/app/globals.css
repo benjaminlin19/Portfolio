@@ -1,0 +1,550 @@
+/* =============================================================
+   GLOBAL STYLES
+   Written "mobile first": the base rules are for phones, and the
+   @media (min-width: ...) blocks add changes for bigger screens.
+
+   Performance notes (why it isn't laggy):
+   - animations only change `opacity` and `transform`, which the GPU
+     handles without re-laying-out the page
+   - no blur / backdrop-filter effects (expensive on phones)
+   - hover effects only on devices that can actually hover
+   ============================================================= */
+
+/* ---------- 1. Design tokens: change colors/fonts here ---------- */
+:root {
+  --bg: #000000;
+  --bg-2: #0b0b0b; /* cards, placeholders */
+  --fg: #f2f2f2;
+  --muted: #8c8c8c;
+  --line: #262626;
+  --accent: #ffd300; /* cyber yellow — use sparingly (~5% of the page) */
+
+  --font-head: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-h: 56px;
+  --gutter: 20px;
+  --max: 1240px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 2. Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 64px); /* in-page links land below sticky bars */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+::selection { background: var(--accent); color: #000; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+.muted { color: var(--muted); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: var(--accent); color: #000; padding: 8px 12px;
+}
+.skip-link:focus { left: 8px; }
+
+/* ---------- 3. Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid var(--fg);
+  padding: 2px 6px;
+  box-shadow: 0 3px 0 var(--accent); /* tiny yellow detail */
+}
+.logo-name {
+  display: none;
+  font-family: var(--font-head);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+.main-nav { display: flex; gap: 18px; }
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 8px 0; /* bigger tap target */
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--fg); }
+@media (min-width: 640px) {
+  .logo-name { display: inline; }
+  .main-nav { gap: 28px; }
+}
+
+/* ---------- 4. Shared pieces ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.accent-dot { width: 8px; height: 8px; background: var(--accent); display: inline-block; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* comfortable thumb size */
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+@media (hover: hover) {
+  .btn:hover { border-color: var(--fg); }
+}
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.social--compact { gap: 18px; }
+
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+}
+
+/* The yellow underline that DRAWS on hover and UNDRAWS on leave.
+   Trick: grows from the left (origin: left) and shrinks toward the right (origin: right). */
+.u-draw, .u-link {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.35s var(--ease);
+  padding-bottom: 2px;
+}
+@media (hover: hover) {
+  .card:hover .u-draw,
+  .pager-link:hover .u-draw,
+  .u-link:hover {
+    background-position: 0% 100%;
+    background-size: 100% 2px;
+  }
+}
+.card:focus-visible .u-draw,
+.pager-link:focus-visible .u-draw,
+.u-link:focus-visible {
+  background-position: 0% 100%;
+  background-size: 100% 2px;
+}
+
+/* ---------- 5. Animations (subtle) ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .load-in { animation: fade-up 0.7s var(--ease) both; animation-delay: var(--d, 0ms); }
+
+  /* Scroll fade-ins: hidden only if JS is running (so content never gets stuck invisible) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  .grid-item { animation: fade-up 0.5s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+}
+
+/* ---------- 6. Home: hero ---------- */
+.hero { padding-top: 72px; padding-bottom: 56px; }
+.hero-title {
+  font-size: clamp(2.6rem, 11vw, 6.5rem);
+  margin-bottom: 20px;
+  word-break: break-word;
+}
+.hero-intro {
+  font-size: clamp(1.02rem, 2.4vw, 1.25rem);
+  color: #cfcfcf;
+  max-width: 46ch;
+  margin: 0 0 28px;
+}
+@media (min-width: 900px) {
+  .hero { padding-top: 120px; padding-bottom: 88px; }
+}
+
+/* ---------- 7. Sections ---------- */
+.section { padding-top: 56px; padding-bottom: 56px; border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 24px; }
+.section-title { font-size: clamp(1.9rem, 6vw, 3.2rem); }
+@media (min-width: 900px) {
+  .section { padding-top: 96px; padding-bottom: 96px; }
+}
+
+/* ---------- 8. Filters ---------- */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  /* phones: one sideways-scrolling row instead of wrapping into a tall block */
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.filter[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) {
+  .filter:hover { color: var(--fg); }
+}
+@media (min-width: 640px) {
+  .filters { flex-wrap: wrap; overflow: visible; }
+}
+
+/* ---------- 9. Project grid: 1 per row on phones, 2 on tablets, 3 on desktop ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px 20px;
+}
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.card { display: block; }
+.card-media {
+  position: relative;
+  aspect-ratio: 3 / 4; /* tall photo cell; reserves space so nothing jumps while loading */
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.card-media img {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover .card-media img { transform: scale(1.03); }
+}
+.card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #3a3a3a;
+  /* faint engineering grid */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.card-placeholder span {
+  background: var(--bg);
+  padding: 4px 10px;
+  border: 1px dashed #3a3a3a;
+}
+.card-body { padding-top: 14px; }
+.card-num { color: var(--accent); }
+.card-title { font-size: 1.35rem; margin: 6px 0 12px; }
+
+/* ---------- 10. About & contact ---------- */
+.about-grid { display: grid; gap: 32px; }
+.skills { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.skills-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skills dt { color: var(--muted); text-transform: uppercase; padding-top: 3px; }
+.skills dd { margin: 0; }
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; }
+}
+.contact-text { max-width: 46ch; margin: 16px 0 24px; }
+
+/* ---------- 11. Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-inner p { margin: 0; }
+
+/* ---------- 12. Project page ---------- */
+.project-hero { padding-top: 32px; padding-bottom: 32px; }
+.back {
+  display: inline-block;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  padding: 6px 0;
+}
+.back:hover { color: var(--fg); }
+.project-title { font-size: clamp(2.2rem, 9vw, 5rem); margin-bottom: 18px; }
+.project-meta { display: grid; gap: 18px; margin-bottom: 32px; }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; }
+.facts dt { color: var(--muted); text-transform: uppercase; }
+.facts dd { margin: 2px 0 0; }
+.project-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.project-cover img { object-fit: cover; }
+
+.project-layout { padding-bottom: 80px; }
+
+/* Section menu — PHONE version: sticky sideways bar under the header */
+.section-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  margin: 0 calc(var(--gutter) * -1);
+}
+.section-nav-label { display: none; }
+.section-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter);
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.section-nav ol::-webkit-scrollbar { display: none; }
+.section-nav li { flex: 0 0 auto; }
+.section-nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.section-nav a.is-active { color: var(--fg); border-bottom-color: var(--accent); }
+.sn-num { font-size: 0.66rem; color: #555; }
+.section-nav a.is-active .sn-num { color: var(--accent); }
+
+/* Section menu — DESKTOP version: sticky vertical list on the left */
+@media (min-width: 960px) {
+  .project-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .section-nav {
+    top: calc(var(--header-h) + 32px);
+    margin: 0;
+    border: 0;
+    background: none;
+    padding-top: 40px;
+  }
+  .section-nav-label { display: block; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+  .section-nav ol {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    border-left: 1px solid var(--line);
+  }
+  .section-nav a {
+    min-height: 0;
+    padding: 8px 0 8px 16px;
+    border-bottom: 0;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    white-space: normal;
+  }
+  .section-nav a.is-active { border-left-color: var(--accent); }
+  @media (hover: hover) {
+    .section-nav a:hover { color: var(--fg); }
+  }
+  html { scroll-padding-top: calc(var(--header-h) + 24px); }
+}
+
+.project-section { padding-top: 40px; }
+.ps-title {
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.ps-num { color: var(--accent); font-size: 0.8rem; }
+
+/* ---------- 13. Write-up text (Markdown output) ---------- */
+.prose { max-width: 72ch; color: #d9d9d9; }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
+.prose h3 {
+  font-size: 1.1rem;
+  margin: 2em 0 0.7em;
+  color: var(--fg);
+}
+.prose strong { color: var(--fg); }
+.prose a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.prose ul { padding-left: 1.2em; }
+.prose li::marker { color: var(--muted); }
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+}
+.prose pre {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+.prose pre code { border: 0; padding: 0; background: none; }
+.prose blockquote {
+  margin: 0 0 1.1em;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--accent);
+  color: #bdbdbd;
+}
+.prose figure { margin: 1.6em 0; }
+.prose figure img { width: 100%; border: 1px solid var(--line); background: #fff; }
+.prose figcaption { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); margin-top: 8px; }
+.prose .img-placeholder {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #3a3a3a;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #4a4a4a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.prose .img-placeholder span { background: var(--bg); padding: 3px 8px; }
+
+/* tables scroll sideways on phones instead of squishing */
+.table-wrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); }
+.prose table { border-collapse: collapse; width: 100%; min-width: 420px; font-size: 0.9rem; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+.prose tr:last-child td { border-bottom: 0; }
+
+/* math: long equations scroll sideways on phones */
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; margin: 1.2em 0; }
+.prose .katex { font-size: 1.08em; color: var(--fg); }
+
+/* ---------- 14. Previous / next ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.pager-link { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-head); font-size: 1.15rem; text-transform: uppercase; }
+.pager-link .mono { text-transform: uppercase; }
+@media (min-width: 640px) {
+  .pager { grid-template-columns: 1fr 1fr; }
+  .pager-next { text-align: right; align-items: flex-end; }
+}
