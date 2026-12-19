@@ -5,11 +5,11 @@
  * ============================================================
  */
 const siteConfig = {
-  name: "Your Name", // TODO: your name
-  initials: "YN", // shown in the top-left logo
+  name: "Benjamin Lin", // TODO: your name
+  initials: "BL", // shown in the top-left logo
   tagline: "Electrical Engineering with Computing @ MIT", // TODO: one-line tagline
   intro:
-    "I design hardware from schematic to working board — PCBs, embedded firmware, and power electronics.", // TODO: 1–2 sentences
+    "MIT EECS student interested in PCB Design, Embedded Firmware, Power Electronics, FPGA, AI, and Machine Learning", // TODO: 1–2 sentences
 
   // Full URL your site will live at (used for link previews). Update after deploying.
   url: "https://your-site.vercel.app",
