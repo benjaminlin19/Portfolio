@@ -24,7 +24,7 @@ const siteConfig = {
   about: [
     // Each string is one paragraph in the About section. TODO: write your own.
     "I'm an EECS student focused on circuits, PCB design, embedded systems and power electronics.",
-    "Outside class I work on student hardware teams and build my own boards and drones.",
+    "Outside class I'm part of MIT Assitive Tech and Satellite Team and build my own boards and drones.",
   ],
 
   // Skills listed in the About section, grouped.
