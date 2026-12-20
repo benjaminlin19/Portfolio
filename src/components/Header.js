@@ -37,8 +37,8 @@ export default function Header() {
           <span className="logo-name">{siteConfig.name}</span>
         </Link>
         <nav aria-label="Main" className="main-nav">
-          <Link href="/#projects" className="nav-link">Projects</Link>
           <Link href="/#about" className="nav-link">About</Link>
+          <Link href="/#projects" className="nav-link">Projects</Link>
           <Link href="/#contact" className="nav-link">Contact</Link>
         </nav>
       </div>
