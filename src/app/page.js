@@ -17,16 +17,7 @@ export default function Home() {
       {/* ---------- HERO: full-screen photo + bouncing arrow ---------- */}
       <Hero />
 
-      {/* ---------- PROJECTS ---------- */}
-      <section id="projects" className="section container">
-        <header className="section-head" data-reveal>
-          <p className="eyebrow mono">// Systems</p>
-          <h2 className="section-title">Projects</h2>
-        </header>
-        <ProjectGrid projects={projects} categories={categories} />
-      </section>
-
-      {/* ---------- ABOUT ---------- */}
+     {/* ---------- ABOUT ---------- */}
       <section id="about" className="section container about">
         <header className="section-head" data-reveal>
           <p className="eyebrow mono">// Profile</p>
@@ -49,6 +40,17 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+
+      {/* ---------- PROJECTS ---------- */}
+      <section id="projects" className="section container">
+        <header className="section-head" data-reveal>
+          <p className="eyebrow mono">// Systems</p>
+          <h2 className="section-title">Projects</h2>
+        </header>
+        <ProjectGrid projects={projects} categories={categories} />
+      </section>
+
 
       {/* ---------- CONTACT ---------- */}
       <section id="contact" className="section container contact" data-reveal>
