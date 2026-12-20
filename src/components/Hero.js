@@ -43,7 +43,7 @@ export default function Hero() {
       </div>
 
       {/* The bouncing "scroll down" arrow */}
-      <a href="#projects" className="scroll-cue" aria-label="Scroll to projects">
+      <a href="#about" className="scroll-cue" aria-label="Scroll to about">
         <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
           <path
             d="M4 8.5 12 16.5 20 8.5"
